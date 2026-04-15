@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WashUp - Lanzamiento en Medellín</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'TU_PIXEL_ID');
+        fbq('track', 'PageView');
+    </script>
+
+    <style>
+        /* Estilos base y paleta de colores basada en tus creativos */
+        :root {
+            --primary-blue: #0044cc;
+            /* Color de WashUp */
+            --accent-orange: #ff6b4a;
+            /* Color del botón de mascotas */
+            --bg-color: #f4f7f6;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .landing-container {
+            background-color: #ffffff;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .urgency-badge {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .social-proof {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .cta-button {
+            width: 100%;
+            background-color: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .cta-button:hover {
+            background-color: #e55a39;
+            transform: translateY(-2px);
+        }
+
+        .cta-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #b2bec3;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="landing-container">
+        <header class="header">
+            <h1>¡Aparta tu cupo para el lanzamiento de WashUp! 🚀</h1>
+            <p>Registra tus datos y obtén un <strong>20% de descuento</strong> en tu primer servicio.</p>
+        </header>
+
+        <div class="form-content">
+            <div class="urgency-badge">
+                ⚠️ Cupos limitados por zona para garantizar la calidad del servicio a domicilio.
+            </div>
+
+            <div class="social-proof">
+                ⭐ Más de 150 personas en Medellín ya están en la lista de espera.
+            </div>
+
+            <form id="washup-form" onsubmit="procesarRegistro(event)">
+
+                <div class="form-group">
+                    <label for="nombre">¿Cómo te llamas?</label>
+                    <input type="text" id="nombre" placeholder="Tu nombre y apellido" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">Tu número de WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="Ej: 300 123 4567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="zona">¿En qué zona de Medellín vives?</label>
+                    <select id="zona" required>
+                        <option value="" disabled selected>Selecciona tu zona...</option>
+                        <option value="El Poblado">El Poblado</option>
+                        <option value="Envigado">Envigado</option>
+                        <option value="Laureles">Laureles / Estadio</option>
+                        <option value="Sabaneta">Sabaneta</option>
+                        <option value="Otra Zona">Otra Zona</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="servicio">¿Qué servicio te interesa probar primero?</label>
+                    <select id="servicio" required>
+                        <option value="" disabled selected>Elige un servicio...</option>
+                        <option value="Lavado de Carro">Lavado de Carro Ecológico 🚗</option>
+                        <option value="Paseo de Mascotas">Paseo de Mascotas 🐶</option>
+                        <option value="Ambos Servicios">Ambos servicios ✨</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="cta-button">Registrarme y pedir servicio por WhatsApp</button>
+            </form>
+
+            <div class="footer">
+                Tus datos están seguros. Solo los usamos para contactarte por el servicio.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'TU_SUPABASE_URL';
+        const SUPABASE_ANON_KEY = 'TU_SUPABASE_ANON_KEY';
+        const WHATSAPP_NUMBER = '573012272490';
+
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        function getUTMParams() {
+            const p = new URLSearchParams(window.location.search);
+            return {
+                utm_source: p.get('utm_source'),
+                utm_medium: p.get('utm_medium'),
+                utm_campaign: p.get('utm_campaign'),
+                utm_content: p.get('utm_content'),
+                utm_term: p.get('utm_term'),
+            };
+        }
+
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
+        }
+
+        async function procesarRegistro(event) {
+            event.preventDefault();
+
+            const button = event.target.querySelector('.cta-button');
+            const originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Enviando...';
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const zona = document.getElementById('zona').value;
+            const servicio = document.getElementById('servicio').value;
+
+            const lead = {
+                nombre,
+                whatsapp,
+                zona,
+                servicio,
+                ...getUTMParams(),
+                fbp: getCookie('_fbp'),
+                fbc: getCookie('_fbc'),
+                referrer: document.referrer || null,
+                user_agent: navigator.userAgent,
+            };
+
+            try {
+                const { error } = await db.from('leads').insert([lead]);
+                if (error) console.error('Supabase insert error:', error);
+            } catch (err) {
+                console.error('Fallo guardando lead:', err);
+            }
+
+            if (window.fbq) {
+                fbq('track', 'Lead', { content_name: servicio, zone: zona });
+            }
+
+            const mensaje = `¡Hola! Acabo de registrarme en la lista de espera de WashUp. Soy ${nombre}, vivo en ${zona} y me gustaría aprovechar mi descuento del 20% para agendar un ${servicio}. ¿Tienen disponibilidad?`;
+            const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+
+            button.textContent = originalText;
+            window.location.href = urlWhatsApp;
+        }
+    </script>
+</body>
+
+</html>
